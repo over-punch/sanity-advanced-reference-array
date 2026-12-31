@@ -6,7 +6,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react'
 import { set, unset, useFormValue } from 'sanity'
 import { Text, TextInput, Stack, Button, Select, Spinner } from '@overpunch/sanity-ui-compat'
 import { AccessDeniedIcon, SortIcon, LockIcon, ChevronDownIcon, ChevronRightIcon } from '@overpunch/sanity-ui-compat/icons'
-import { useSanityClient } from './hooks/useSanityClient'
+import { useSanityClient } from './hooks/useSanityClient.js'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
