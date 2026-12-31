@@ -2,9 +2,16 @@
   "name": "@overpunch/sanity-advanced-reference-array",
   "version": "1.1.1",
   "description": "Enhanced reference array component for Sanity Studio with search, sort, and bulk operations",
+  "type": "module",
   "main": "dist/index.js",
-  "module": "dist/index.esm.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
     "dist",
     "src",
@@ -37,31 +44,33 @@
     "url": "https://github.com/over-punch/sanity-advanced-reference-array/issues"
   },
   "homepage": "https://github.com/over-punch/sanity-advanced-reference-array#readme",
+  "engines": {
+    "node": ">=22.12"
+  },
   "peerDependencies": {
-    "@sanity/icons": ">=2 <6",
-    "@sanity/ui": ">=2 <5",
-    "react": ">=18",
-    "sanity": ">=3 <7"
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^25.0.0",
     "@rollup/plugin-node-resolve": "^15.0.0",
     "@rollup/plugin-typescript": "^11.0.0",
-    "@sanity/icons": "^5",
-    "@sanity/ui": "^4",
     "@types/react": "^19",
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
     "eslint": "^8.0.0",
     "eslint-plugin-react": "^7.0.0",
-    "groq": "^3.99.0",
+    "groq": "^7.1.0",
     "jest": "^29.0.0",
-    "react": "^19",
+    "react": "^19.3.1",
     "rollup": "^3.0.0",
-    "sanity": "^3.99.0",
+    "sanity": "^7.1.0",
     "typescript": "^5.0.0"
   },
   "dependencies": {
-    "@overpunch/sanity-ui-compat": "^0.1.2"
+    "@overpunch/sanity-ui-compat": "^0.1.5",
+    "@sanity/icons": "^5.4.1",
+    "@sanity/ui": "^4.4.16"
   }
 }

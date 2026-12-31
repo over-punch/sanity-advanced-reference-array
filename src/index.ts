@@ -1,5 +1,5 @@
-export { AdvancedRefArray } from './AdvancedRefArray'
-export { useSanityClient } from './hooks/useSanityClient'
+export { AdvancedRefArray } from './AdvancedRefArray.js'
+export { useSanityClient } from './hooks/useSanityClient.js'
 
 // Re-export default
-export { default } from './AdvancedRefArray'
+export { default } from './AdvancedRefArray.js'

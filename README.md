@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@overpunch/sanity-advanced-reference-array.svg)](https://www.npmjs.com/package/@overpunch/sanity-advanced-reference-array)
 [![license: MIT](https://img.shields.io/npm/l/@overpunch/sanity-advanced-reference-array.svg)](#-license)
-[![sanity: v3 – v6](https://img.shields.io/badge/sanity-v3%20%E2%80%93%20v6-f03e2f.svg)](#-compatibility)
+[![sanity: v6 – v7](https://img.shields.io/badge/sanity-v6%20%E2%80%93%20v7-f03e2f.svg)](#-compatibility)
 
 🚀 **Enhanced reference array component for Sanity Studio with search, sort, and bulk operations**
 
@@ -59,7 +59,7 @@ https://github.com/user-attachments/assets/bb53e81b-4475-4510-bd86-452b954e3d2c
 npm install @overpunch/sanity-advanced-reference-array
 ```
 
-Peer dependencies (`sanity`, `react`, `@sanity/ui`, `@sanity/icons`) are already present in any Sanity Studio — see [Compatibility](#-compatibility).
+Peer dependencies (`sanity`, `react`, `react-dom`) are already present in any Sanity Studio, and `@sanity/ui` and `@sanity/icons` are installed with the package — see [Compatibility](#-compatibility).
 
 ## 🚀 Quick Start
 
@@ -290,33 +290,32 @@ This package is also useful entirely on its own — it has no dependency on the 
 
 ## 🧩 Compatibility
 
-Supports **Sanity Studio v3, v4, v5 and v6** from a single build.
+Supports **Sanity Studio v6 (6.27 or later) and v7** from a single build.
 
 | Package | Supported range |
 |---|---|
-| `sanity` | `>=3 <7` (Studio v3 – v6) |
-| `react` | `>=18` |
-| `@sanity/ui` | `>=2 <5` |
-| `@sanity/icons` | `>=2 <6` |
+| `sanity` | `^6.27.0 \|\| ^7.0.0` (Studio v6.27+ and v7) |
+| `react`, `react-dom` | `^19.2.2` |
+| Node.js | `>=22.12` |
+| `@sanity/ui` | `^4.4.16` (dependency, installed for you) |
+| `@sanity/icons` | `^5.4.1` (dependency, installed for you) |
 
-### How one build spans four majors
-
-The peer ranges look inconsistent at a glance, so here is the reasoning:
+### Why the UI goes through a compat layer
 
 - **`@sanity/ui` v4 moved components to subpath entries.** `Tooltip`, `Menu`, `MenuButton`, `MenuItem`, `Code`, `Popover`, `Autocomplete`, `Toast` and `useToast` are no longer on the package root.
 - **`@sanity/icons` v5 removed every named `*Icon` export.**
 - **Both still *declare* the removed names in their `.d.ts`, typed `never`.** A named import therefore type-checks, compiles, and only then fails at runtime — the breakage is invisible to `tsc` and to a green build.
 - **So this package imports no `@sanity/ui` or `@sanity/icons` symbol directly.** Everything routes through [`@overpunch/sanity-ui-compat`](https://www.npmjs.com/package/@overpunch/sanity-ui-compat) (a real runtime dependency, installed for you), which resolves the installed namespace at runtime and works against either layout.
 
-**The `@sanity/ui` peer is `>=2 <5`, and that is correct for Sanity v6** — Studio v6 ships `@sanity/ui` **v4**, not v5. It is not a stale upper bound.
+`@sanity/ui` and `@sanity/icons` are regular dependencies on the majors Studio v6 and v7 ship (`@sanity/ui` **v4**, `@sanity/icons` **v5**), so they share the Studio's own copies.
 
 ### Verification status
 
-v3 – v6 support is established by the declared peer ranges, green builds, and the runtime-resolving compat layer. Beyond that, this component has been exercised in **three in-house Studios**. It has **not** been broadly tested in a running Sanity 6 Studio outside those. Please [open an issue](https://github.com/over-punch/sanity-advanced-reference-array/issues) if you hit a version-specific problem.
+Support is established by the declared peer ranges, green builds, and the runtime-resolving compat layer. Beyond that, this component has been exercised in **three in-house Studios**, and in test Studios on Sanity 6.27 and 7.1. Please [open an issue](https://github.com/over-punch/sanity-advanced-reference-array/issues) if you hit a version-specific problem.
 
 ### Packaging
 
-- Ships **CJS** (`dist/index.js`) and **ESM** (`dist/index.esm.js`) with bundled **TypeScript declarations** (`dist/index.d.ts`) and source maps.
+- Ships **ESM only** (`dist/index.js`) with bundled **TypeScript declarations** (`dist/index.d.ts`) and source maps.
 - Uses the Studio client via `useClient({ apiVersion: '2023-01-01' })`, so it must render inside a Sanity Studio React tree.
 
 ### A note on GROQ interpolation
